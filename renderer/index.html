@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拼豆图纸转换工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>拼豆图纸转换工具</h1>
+      <span class="subtitle">图片转拼豆图案 · Mard 221色 · 离线</span>
+    </header>
+
+    <div class="main-content">
+      <aside class="sidebar">
+        <div class="upload-section">
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">&#x1F4C1;</div>
+            <p class="upload-text">拖拽图片到此处</p>
+            <p class="upload-hint">或点击选择文件</p>
+            <p class="upload-formats">支持 JPG / PNG / WebP / BMP · 批量可选</p>
+            <input type="file" id="fileInput" accept="image/*" multiple hidden>
+          </div>
+          <div class="image-thumbs" id="imageThumbs" style="display:none;"></div>
+        </div>
+
+        <div class="settings-section" id="settingsSection" style="display:none;">
+          <div class="setting-group">
+            <label class="setting-label">网格宽度</label>
+            <div class="preset-row" id="widthPresets">
+              <button class="preset-btn" data-w="8">8</button>
+              <button class="preset-btn" data-w="16">16</button>
+              <button class="preset-btn" data-w="32">32</button>
+              <button class="preset-btn" data-w="40">40</button>
+              <button class="preset-btn" data-w="52">52</button>
+              <button class="preset-btn" data-w="72">72</button>
+              <button class="preset-btn" data-w="96">96</button>
+              <button class="preset-btn" data-w="104">104</button>
+            </div>
+            <div class="number-input-row">
+              <input type="number" id="gridWidth" min="2" max="256" value="32" class="number-input">
+              <span class="number-unit">格</span>
+            </div>
+            <input type="range" id="gridWidthSlider" min="2" max="128" value="32" class="range-slider">
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">像素倍率</label>
+            <div class="btn-group" id="multiplierGroup">
+              <button class="option-btn active" data-value="1">1&#x00D7;1</button>
+              <button class="option-btn" data-value="2">2&#x00D7;2</button>
+              <button class="option-btn" data-value="3">3&#x00D7;3</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">颜色数量</label>
+            <div class="btn-group" id="colorQuantityGroup">
+              <button class="option-btn" data-q="24">24</button>
+              <button class="option-btn" data-q="48">48</button>
+              <button class="option-btn" data-q="72">72</button>
+              <button class="option-btn" data-q="96">96</button>
+              <button class="option-btn" data-q="120">120</button>
+              <button class="option-btn" data-q="144">144</button>
+              <button class="option-btn active" data-q="221">221</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">像素画模式（去平滑）</label>
+            <div class="toggle-row">
+              <button class="toggle-btn active" id="pixelArtToggle" data-on="true">开</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">自动对齐颜色</label>
+            <div class="toggle-row">
+              <button class="toggle-btn active" id="autoAlignToggle" data-on="true">开</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">自动对齐像素（每像素=1拼豆）</label>
+            <div class="toggle-row">
+              <button class="toggle-btn" id="autoFitToggle" data-on="false">关</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">自动裁剪空白边</label>
+            <div class="toggle-row">
+              <button class="toggle-btn" id="autoCropToggle" data-on="false">关</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">显示网格线</label>
+            <div class="toggle-row">
+              <button class="toggle-btn active" id="gridLineToggle" data-on="true">开</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">导出含颜色图例</label>
+            <div class="toggle-row">
+              <button class="toggle-btn active" id="legendToggle" data-on="true">开</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">导出含行列标签</label>
+            <div class="toggle-row">
+              <button class="toggle-btn active" id="labelsToggle" data-on="true">开</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">辅助线</label>
+            <div class="toggle-row">
+              <button class="toggle-btn" id="guideToggle" data-on="false">关</button>
+            </div>
+            <div class="guide-options" id="guideOptions" style="display:none;">
+              <div class="guide-row">
+                <span class="guide-label">间隔</span>
+                <input type="number" id="guideInterval" min="2" max="20" value="5" class="guide-input">
+              </div>
+              <div class="guide-row">
+                <span class="guide-label">颜色</span>
+                <input type="color" id="guideColor" value="#f54900" class="guide-color">
+              </div>
+              <div class="guide-row">
+                <span class="guide-label">线宽</span>
+                <select id="guideWidth" class="guide-select">
+                  <option value="1">1px</option>
+                  <option value="2" selected>2px</option>
+                  <option value="3">3px</option>
+                  <option value="4">4px</option>
+                  <option value="5">5px</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button class="export-btn" id="exportBtn">&#x1F4E5; 导出PNG图纸</button>
+
+          <div class="palette-section">
+            <label class="setting-label">加载自定义色卡 (JSON)</label>
+            <button class="palette-load-btn" id="loadPaletteBtn">&#x1F4C2; 加载色卡文件</button>
+            <input type="file" id="paletteFileInput" accept=".json" hidden>
+          </div>
+        </div>
+      </aside>
+
+      <main class="preview-area">
+        <div class="preview-empty" id="previewEmpty">
+          <p class="empty-title">请选择一张图片</p>
+          <p class="empty-desc">图片会自动转换为拼豆图案</p>
+        </div>
+        <div class="preview-canvas-wrapper" id="previewCanvasWrapper" style="display:none;">
+          <canvas id="previewCanvas"></canvas>
+        </div>
+      </main>
+
+      <aside class="stats-panel" id="statsPanel" style="display:none;">
+        <header class="stats-header">
+          <h3 id="statsTitle">拼豆使用量统计（0颗）</h3>
+        </header>
+        <div class="stats-list" id="statsList">
+          <div class="stats-empty">
+            <p>暂无颜色数据</p>
+            <p class="stats-hint">选择图片后可查看颜色统计</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="palette.js"></script>
+  <script src="converter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

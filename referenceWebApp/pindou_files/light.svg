@@ -1,0 +1,37 @@
+<svg viewBox="0 0 200 56" xmlns="http://www.w3.org/2000/svg" fill="none" role="img">
+  <!-- Light card with smaller border -->
+  <rect x="0.75" y="0.75" width="198.5" height="54.5" rx="10" fill="#FFFFFF" stroke="#084c6d" stroke-width="1.2"/>
+
+  <!-- Clipping for circular logo -->
+  <defs>
+    <clipPath id="logoClipLight">
+      <circle cx="28" cy="28" r="18" />
+    </clipPath>
+  </defs>
+
+  <!-- Logo image (embedded base64) -->
+  <image href="data:image/png;base64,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"
+         x="11.5" y="11.5" width="33" height="33"
+         preserveAspectRatio="xMidYMid slice"
+         clip-path="url(#logoClipLight)" />
+
+  <!-- First line of text (smaller) - aligned with logo top -->
+  <text x="55" y="19"
+        font-size="10"
+        font-family="Inter, system-ui, -apple-system, sans-serif"
+        fill="#000000"
+        font-weight="normal"
+        letter-spacing="1">
+    FEATURED ON
+  </text>
+
+  <!-- Second line of text - aligned with logo bottom -->
+  <text x="55" y="44"
+        font-size="22"
+        font-family="Inter, system-ui, -apple-system, sans-serif"
+        fill="#000000"
+        font-weight="bold"
+        letter-spacing="1">
+    Aidirs.best
+  </text>
+</svg>

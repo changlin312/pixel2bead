@@ -1,0 +1,38 @@
+{
+  "name": "pindoublueprint",
+  "version": "1.0.0",
+  "description": "拼豆图纸转换工具 - 将图片转换为拼豆图纸",
+  "main": "main.js",
+  "author": "Pindou Blueprint",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win zip",
+    "build:dir": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.pindou.blueprint",
+    "productName": "拼豆图纸转换工具",
+    "directories": {
+      "output": "dist"
+    },
+    "forceCodeSigning": false,
+    "win": {
+      "target": "zip"
+    },
+    "portable": {
+      "artifactName": "PindouBlueprint.exe"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "asar": true
+  }
+}
